@@ -11,7 +11,11 @@ import {
   RotateCcw,
   Menu,
   X,
-  Radio
+  Radio,
+  Share2,
+  Check,
+  ExternalLink,
+  Copy
 } from 'lucide-react';
 import { useGreenhouse } from '../context/GreenhouseContext';
 
@@ -31,6 +35,16 @@ export const Header: React.FC<HeaderProps> = ({ onMobileMenuToggle, isMobileMenu
 
   const [scenarioOpen, setScenarioOpen] = useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const liveUrl = 'https://ais-pre-p6eecozn6gi47qevamzgjs-71712320395.asia-southeast1.run.app';
+
+  const handleCopyLink = () => {
+    navigator.clipboard.writeText(liveUrl);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
+  };
 
   const handleRefresh = () => {
     setIsRefreshing(true);
@@ -79,6 +93,57 @@ export const Header: React.FC<HeaderProps> = ({ onMobileMenuToggle, isMobileMenu
 
         {/* Right: Quick Tools, Scenarios & Academic Modal Trigger */}
         <div className="flex items-center gap-2 md:gap-3">
+          {/* Share / Live App Link Modal Trigger */}
+          <div className="relative">
+            <button
+              onClick={() => setShareOpen(!shareOpen)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 transition-colors shadow-sm cursor-pointer"
+              title="Get Live App Link for GitHub & Sharing"
+              id="get-live-link-btn"
+            >
+              <Share2 className="w-3.5 h-3.5 text-emerald-400" />
+              <span className="hidden sm:inline">Live Link</span>
+            </button>
+
+            {shareOpen && (
+              <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl p-4 z-50 animate-in fade-in slide-in-from-top-2">
+                <div className="flex items-center justify-between border-b border-slate-800 pb-2.5 mb-3">
+                  <div className="flex items-center gap-2">
+                    <ExternalLink className="w-4 h-4 text-emerald-400" />
+                    <span className="text-xs font-bold text-white">Live Application Link</span>
+                  </div>
+                  <button
+                    onClick={() => setShareOpen(false)}
+                    className="p-1 text-slate-400 hover:text-white rounded"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+
+                <p className="text-xs text-slate-300 mb-3 leading-relaxed">
+                  Use this link to access the deployed web app or add it to your <strong>GitHub Repository Website</strong> URL.
+                </p>
+
+                <div className="p-2.5 bg-slate-950 rounded-xl border border-slate-800 mb-3 flex items-center justify-between gap-2">
+                  <span className="text-xs font-mono text-emerald-300 truncate select-all">
+                    {liveUrl}
+                  </span>
+                  <button
+                    onClick={handleCopyLink}
+                    className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 flex-shrink-0 transition-all cursor-pointer shadow"
+                  >
+                    {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                    <span>{copied ? 'Copied!' : 'Copy'}</span>
+                  </button>
+                </div>
+
+                <div className="text-[11px] text-slate-400 bg-slate-950/60 p-2.5 rounded-xl border border-slate-800/80 leading-relaxed">
+                  <strong>💡 How to add to GitHub:</strong> Go to your GitHub repository homepage ➔ Click the ⚙️ gear icon beside <strong>"About"</strong> on the right sidebar ➔ Paste the link into the <strong>Website</strong> field and save!
+                </div>
+              </div>
+            )}
+          </div>
+
           {/* Faculty Demo Scenarios Menu */}
           <div className="relative">
             <button
