@@ -1,0 +1,6 @@
+{
+  "name": "AgriSense – Smart Tomato Greenhouse",
+  "description": "IoT-Based Smart Greenhouse System for Precision Tomato Farming - Environmental Decision Support Prototype",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
